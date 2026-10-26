@@ -1600,6 +1600,19 @@ function applyCreate(v) {
   if (v === 'hide') document.documentElement.dataset.create = 'hide'; else delete document.documentElement.dataset.create;
 }
 applyCreate(LS.get('create', 'show'));
+// Story L40: Settings › Appearance › Horizon line. Hide removes the horizon line of the Agenda on this device; the Stickies view and the
+// project heads still show each deadline. The row joins the Theme card from here, so the stable and the main Settings both take it.
+$('#themePick').closest('.set-card').insertAdjacentHTML('beforeend', '<div class="set-row"><span>Horizon line</span><div class="prio-pick" id="horizonPick">'
+  + '<button type="button" data-horizon="show">Show</button><button type="button" data-horizon="hide">Hide</button></div></div>');
+function applyHorizon(v) {
+  v = v === 'hide' ? 'hide' : 'show';
+  LS.set('horizon', v);
+  if (v === 'hide') document.documentElement.dataset.horizon = 'hide'; else delete document.documentElement.dataset.horizon;
+  document.querySelectorAll('#horizonPick button').forEach(b => b.classList.toggle('on', b.dataset.horizon === v));
+  layoutHorizon();
+}
+$('#horizonPick').addEventListener('click', e => { const b = e.target.closest('button'); if (b) applyHorizon(b.dataset.horizon); });
+applyHorizon(LS.get('horizon', 'show'));
 // Settings and How it works are pages (stories S9, S6): « ‹ Back » returns to the view each one was opened from.
 const PAGES = ['settings', 'help'];
 const backTo = {};
