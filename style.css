@@ -775,6 +775,7 @@ dialog.palette::backdrop { background: rgba(10, 10, 15, .28); }
 }
 /* Story L31: Create buttons on Hide. The palette (⌘K) creates tasks, lists and sections. */
 html[data-create="hide"] .newlist, html[data-create="hide"] .nplus, html[data-create="hide"] .add-sec, html[data-create="hide"] .add-col, html[data-create="hide"] .col-add { display: none !important; }
+html[data-horizon="hide"] .horizon { display: none; } /* story L40 */
 
 /* Deadline projects (story L10, round 4). A project is a flag in its list color: on the sidebar mark, the horizon line and the
    project head. A link chip is mono; the link that sets the deadline is in the accent, the others grey. */
