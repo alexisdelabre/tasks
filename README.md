@@ -1,19 +1,19 @@
-# Tasks
+# Radar
 
-A small task app on one markdown file in a GitHub repository. Static files, no build, no server, no account. Open it to try the demo: https://alexisdelabre.github.io/tasks/
-
-<p align="center"><img src="screenshots/demo-devices.png" alt="The demo on a laptop (Work list, Board view) and on a phone (Agenda with the habit zone)" width="900"></p>
+A small task app on one markdown file in a GitHub repository. Static files, no server, no account. Open it to try the demo: https://alexisdelabre.github.io/tasks/
 
 ## What it does
-Views: Today, Next 7 days, All, and Matrix (urgent × important). Each list has List, Board, Lanes and Matrix views, with sections. Quick add reads a sentence such as `Call the bank tomorrow 9am every week #money !1 @Life`, in English or French. Tasks have notes, checklists, priority, tags, repeats (`week`, `mon,thu`, `1mon`, `-1fri`…) and an In progress state. A habits list (`## Habits ~habits`) keeps a streak per habit and never marks a missed one overdue. A stock list (`## Groceries ~stock`) holds things you buy again, with a shopping mode. A stickies list (`## Stickies ~stickies`) holds things not to forget, with an optional deadline (`by:2026-10-29`, `~firm` when it must not pass, `lead:7d` to act a week before), shown on a horizon line in the Agenda. A task can carry a window: it starts at its date and time, ends at `by:2026-10-14T23:00`, should be done `lead:2h` before that, and takes `est:20m`; the app shows a window bar and warns when the window is too short. Phone reminders come from a GitHub Action and [ntfy](https://ntfy.sh).
+Pages: Home, Tasks, Timeline, Calendar, Board, Stickies and Activity. A list is a theme, a project with a deadline (`~project by:2026-11-30`), or a group of stickies (`~stickies`): things not to forget. You can hide a list, and change the order of the lists by drag. The interface is a fork of [Gr8r Studio](https://github.com/gr8rstudio/gr8r-studio) (MIT, see `NOTICE.txt`).
+
+The first app is in [`archive/`](https://alexisdelabre.github.io/tasks/archive/). It reads the same file. It also shows the habit lists (`~habits`) and the stock lists (`~stock`), which Radar does not show yet.
 
 ## The file
-Each `## heading` is a list, each `### heading` a section. One task per line: `- [ ] Title due:2026-10-20 at:18:00 every:week !1 #tag ^id`. Notes and checklist items sit under the task, indented by two spaces. See `demo.md` for every feature. The app keeps every line it does not change, so you can also edit the file by hand, in Obsidian, or with an AI agent.
+Each `## heading` is a list, each `### heading` a section. One task per line: `- [ ] Title due:2026-10-20 at:18:00 every:week !1 #tag ^id`. Notes and checklist items sit under the task, indented by two spaces. See `archive/demo.md` for every feature. The app keeps every line it does not change, so you can also edit the file by hand, in Obsidian, or with an AI agent.
 
 ## Use your own list
-1. Create a private repository with a `Tasks.md` at its root. Start from `demo.md` or from one line, `## Inbox`.
+1. Create a private repository with a `Tasks.md` at its root. Start from `archive/demo.md` or from one line, `## Inbox`.
 2. Create a fine-grained token: Only select repositories → that repository; Permissions → Contents: Read and write.
-3. Open the app, then Settings. Paste the token, the repository (`owner/name`), the branch and the file path. The token stays in your browser and goes only to GitHub.
+3. Open the app, then Settings, Sync. Paste the token, the repository (`owner/name`), the branch and the file path. The token stays in your browser and goes only to GitHub.
 
 ## Phone reminders
 1. Install the ntfy app and subscribe to a long random topic name. Anyone who knows the name can read it.
