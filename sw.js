@@ -1,7 +1,7 @@
 // Network first, cache as a fallback: the app opens offline with the last known tasks.
 // The deploy script stamps CACHE. The archived app (archive/) has its own worker: this one leaves it alone.
-const CACHE = 'radar-1798578148';
-const SHELL = ['./', './icon-180.png','./manifest.webmanifest','./assets/index-BqPHntHJ.js','./assets/geist-BgDaEnEv.woff2','./assets/index-BQ5tJbbP.css','./favicon.svg','./icon-512.png']; // the deploy script adds the files of the build
+const CACHE = 'radar-1798580440';
+const SHELL = ['./', './icon-180.png','./manifest.webmanifest','./assets/index-DQkCg6i7.js','./assets/index-B0tlAv5o.css','./assets/geist-BgDaEnEv.woff2','./favicon.svg','./icon-512.png']; // the deploy script adds the files of the build
 const HOME = new URL('./', self.location).pathname;
 // Take the whole app before the switch: the first visit and each release work offline at once. A failure keeps the old worker.
 self.addEventListener('install', e =>
